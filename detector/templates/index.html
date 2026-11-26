@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 80px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+        }
+
+        textarea {
+            width: 90%;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background-color: #333;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+        button[type="reset"] {
+    background-color: #777;
+    margin-left: 10px;
+}
+
+        .result {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.real {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.fake {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Fake News Detection</h1>
+
+        <p>Enter a news article or headline to check whether it is real or fake.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <textarea
+                name="news"
+                rows="10"
+                placeholder="Enter news article or headline here..."
+                required></textarea>
+
+            <br>
+
+            <button type="submit">Check News</button>
+<button type="reset">Clear</button>
+
+        </form>
+
+        {% if result %}
+    <div class="result {% if result == 'REAL NEWS' %}real{% else %}fake{% endif %}">
+        Prediction: {{ result }}
+    </div>
+{% endif %}
+
+    </div>
+
+</body>
+</html>
